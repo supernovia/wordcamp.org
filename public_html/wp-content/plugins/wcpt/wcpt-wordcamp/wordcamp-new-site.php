@@ -754,7 +754,7 @@ class WordCamp_New_Site {
 		$this->create_post_stubs( $wordcamp, $meta, $lead_organizer );
 
 		if ( 'campusconnect' === $event_subtype ) {
-			$this->set_campus_connect_reading_options();
+			$this->configure_campus_connect_site();
 		}
 
 		Jetpack::activate_default_modules( false, false, array(), false, false, false, false );
@@ -1021,7 +1021,7 @@ class WordCamp_New_Site {
 	 * Speakers, Tickets, etc.). The content of these pages was designed alongside the `campus-connect` theme.
 	 *
 	 * The Home and News pages are empty on purpose: the theme's `front-page` and `home` templates render them.
-	 * See `set_campus_connect_reading_options()`.
+	 * See `configure_campus_connect_site()`.
 	 *
 	 * @param WP_Post $wordcamp
 	 *
@@ -1065,16 +1065,23 @@ class WordCamp_New_Site {
 	}
 
 	/**
-	 * Use the Home page as the front page, and the News page for posts, on Campus Connect sites.
+	 * Finish setting up a Campus Connect site, after the stub pages and posts exist.
 	 *
-	 * The `campus-connect` theme has separate `front-page` and `home` templates. Without a static front page, both
-	 * would try to render at the site root, and there would be no URL for the list of posts.
+	 * - Use the Home page as the front page, and the News page for posts. The `campus-connect` theme has separate
+	 *   `front-page` and `home` templates; without a static front page both would try to render at the site root,
+	 *   and there would be no URL for the list of posts.
+	 * - Remove the "Hello world!" post and "Sample Page" that `wp_install_defaults()` adds to every new site, so
+	 *   they don't show up in the theme's news sections or menu.
+	 * - Create the header menu. The theme's navigation block has no menu assigned, so it uses the most recently
+	 *   published one. Without one it lists every page, including Offline.
 	 *
 	 * Pages are looked up by the meta key set in `get_campus_connect_stub_pages()`, rather than by slug, so that
 	 * this still works if a translated title produced a different slug.
 	 */
-	protected function set_campus_connect_reading_options() {
-		$find_page = static function ( $slug ) {
+	protected function configure_campus_connect_site() {
+		$page_ids = array();
+
+		foreach ( array( 'home', 'about', 'activities', 'team', 'sponsors', 'news', 'code-of-conduct', 'contact' ) as $slug ) {
 			$ids = get_posts( array(
 				'post_type'      => 'page',
 				'post_status'    => 'publish',
@@ -1084,20 +1091,53 @@ class WordCamp_New_Site {
 				'posts_per_page' => 1,
 			) );
 
-			return $ids[0] ?? 0;
-		};
-
-		$front_page_id = $find_page( 'home' );
-		$posts_page_id = $find_page( 'news' );
-
-		if ( ! $front_page_id || ! $posts_page_id ) {
-			Logger\log( 'campus_connect_reading_pages_missing', compact( 'front_page_id', 'posts_page_id' ) );
-			return;
+			if ( $ids ) {
+				$page_ids[ $slug ] = $ids[0];
+			}
 		}
 
-		update_option( 'show_on_front', 'page' );
-		update_option( 'page_on_front', $front_page_id );
-		update_option( 'page_for_posts', $posts_page_id );
+		if ( isset( $page_ids['home'], $page_ids['news'] ) ) {
+			update_option( 'show_on_front', 'page' );
+			update_option( 'page_on_front', $page_ids['home'] );
+			update_option( 'page_for_posts', $page_ids['news'] );
+		} else {
+			Logger\log( 'campus_connect_reading_pages_missing', compact( 'page_ids' ) );
+		}
+
+		foreach ( array( array( 'post', 'hello-world' ), array( 'page', 'sample-page' ) ) as list( $post_type, $post_name ) ) {
+			$default_post = get_page_by_path( $post_name, OBJECT, $post_type );
+			if ( $default_post ) {
+				wp_delete_post( $default_post->ID, true );
+			}
+		}
+
+		$menu_items = '';
+		foreach ( array( 'about', 'activities', 'team', 'sponsors', 'news', 'code-of-conduct', 'contact' ) as $slug ) {
+			if ( empty( $page_ids[ $slug ] ) ) {
+				continue;
+			}
+
+			$menu_items .= get_comment_delimited_block_content(
+				'core/navigation-link',
+				array(
+					'label' => get_the_title( $page_ids[ $slug ] ),
+					'type'  => 'page',
+					'id'    => $page_ids[ $slug ],
+					'url'   => get_permalink( $page_ids[ $slug ] ),
+					'kind'  => 'post-type',
+				),
+				''
+			) . "\n\n";
+		}
+
+		if ( $menu_items ) {
+			wp_insert_post( array(
+				'post_type'    => 'wp_navigation',
+				'post_status'  => 'publish',
+				'post_title'   => __( 'Header', 'wordcamporg' ),
+				'post_content' => trim( $menu_items ),
+			) );
+		}
 	}
 
 	/**
