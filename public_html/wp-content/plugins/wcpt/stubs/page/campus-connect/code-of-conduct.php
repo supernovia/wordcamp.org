@@ -1,11 +1,7 @@
-<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
-
-<!-- wp:group {"metadata":{"name":"hero"},"style":{"spacing":{"padding":{"right":"1rem","left":"1rem","top":"5rem","bottom":"5rem"},"blockGap":"var:preset|spacing|70"}},"layout":{"type":"constrained","contentSize":"700px"}} -->
-<div class="wp-block-group" style="padding-top:5rem;padding-right:1rem;padding-bottom:5rem;padding-left:1rem"><!-- wp:group {"style":{"spacing":{"blockGap":"16px"},"dimensions":{"minHeight":"0px"},"layout":{"selfStretch":"fit","flexSize":""}},"layout":{"type":"constrained","contentSize":""}} -->
-<div class="wp-block-group" style="min-height:0px"><!-- wp:heading {"textAlign":"left","level":1} -->
-<h1 class="wp-block-heading has-text-align-left">Our code of conduct</h1>
-<!-- /wp:heading --></div>
-<!-- /wp:group --></div>
+<!-- wp:group {"metadata":{"name":"organizers-note"},"style":{"spacing":{"padding":{"right":"var:preset|spacing|40","left":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"700px"}} -->
+<div class="wp-block-group" style="padding-right:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"style":{"color":{"background":"#eeeeee"},"spacing":{"padding":{"top":"1em","right":"1em","bottom":"1em","left":"1em"}}}} -->
+<p class="has-background" style="background-color:#eeeeee;padding-top:1em;padding-right:1em;padding-bottom:1em;padding-left:1em"><em>Organizers note:</em> Replace the text in [square brackets] and the XXXXXXXXXXX placeholder, and add contact details in section 8.</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"metadata":{"name":"content"},"style":{"spacing":{"padding":{"right":"var:preset|spacing|40","left":"1rem","top":"0rem","bottom":"5rem"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
@@ -49,7 +45,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item {"style":{"typography":{"lineHeight":"1.7"}},"fontSize":"custom-2"} -->
-<li class="has-custom-2-font-size" style="line-height:1.7">Participate in an authentic and active way. In doing so, you help to create WordPress Campus Connect Kolkata and make it your own.</li>
+<li class="has-custom-2-font-size" style="line-height:1.7">Participate in an authentic and active way. In doing so, you help to create WordPress Campus Connect [location] and make it your own.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group -->
@@ -129,5 +125,3 @@
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
-
-<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

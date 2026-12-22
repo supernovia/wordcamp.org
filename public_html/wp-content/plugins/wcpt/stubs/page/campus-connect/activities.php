@@ -1,23 +1,13 @@
-<?php
-/**
- * Title: activities
- * Slug: campus-connect/activities
- * Inserter: no
- */
-
-?>
-<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
-
-<!-- wp:group {"metadata":{"name":"content"},"style":{"spacing":{"padding":{"right":"var:preset|spacing|40","left":"var:preset|spacing|40","top":"6.5rem","bottom":"5rem"},"blockGap":"var:preset|spacing|70"},"dimensions":{"minHeight":"0px"}},"backgroundColor":"custom-charcoal-1","layout":{"type":"constrained","justifyContent":"center"}} -->
-<div class="wp-block-group has-custom-charcoal-1-background-color has-background" style="min-height:0px;padding-top:6.5rem;padding-right:var(--wp--preset--spacing--40);padding-bottom:5rem;padding-left:var(--wp--preset--spacing--40)"><!-- wp:group {"style":{"spacing":{"blockGap":"16px"},"dimensions":{"minHeight":"0px"},"layout":{"selfStretch":"fit","flexSize":""}},"layout":{"type":"constrained","contentSize":"500px","justifyContent":"left"}} -->
-<div class="wp-block-group" style="min-height:0px"><!-- wp:heading {"textAlign":"left","level":1,"style":{"elements":{"link":{"color":{"text":"var:preset|color|custom-grey-1-1"}}}},"textColor":"custom-grey-1-1"} -->
-<h1 class="wp-block-heading has-text-align-left has-custom-grey-1-1-color has-text-color has-link-color">Check our activities</h1>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"align":"left","style":{"elements":{"link":{"color":{"text":"var:preset|color|custom-grey-0"}}}},"textColor":"custom-grey-0","fontSize":"custom-2"} -->
-<p class="has-text-align-left has-custom-grey-0-color has-text-color has-link-color has-custom-2-font-size">We host on-campus activities focused on learning, collaboration, and open-source exploration.</p>
+<!-- wp:group {"metadata":{"name":"organizers-note"},"style":{"spacing":{"padding":{"right":"var:preset|spacing|40","left":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"700px"}} -->
+<div class="wp-block-group" style="padding-right:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"style":{"color":{"background":"#eeeeee"},"spacing":{"padding":{"top":"1em","right":"1em","bottom":"1em","left":"1em"}}}} -->
+<p class="has-background" style="background-color:#eeeeee;padding-top:1em;padding-right:1em;padding-bottom:1em;padding-left:1em"><em>Organizers note:</em> Replace the sample agenda below with your own dates, times, sessions and facilitators.</p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"metadata":{"name":"intro"},"style":{"spacing":{"padding":{"right":"var:preset|spacing|40","left":"var:preset|spacing|40","top":"0","bottom":"0"}}},"layout":{"type":"constrained","contentSize":"700px"}} -->
+<div class="wp-block-group" style="padding-top:0;padding-right:var(--wp--preset--spacing--40);padding-bottom:0;padding-left:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"style":{"typography":{"lineHeight":"1.7"}},"fontSize":"custom-2"} -->
+<p class="has-custom-2-font-size" style="line-height:1.7">We host on-campus activities focused on learning, collaboration, and open-source exploration.</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"metadata":{"name":"content"},"style":{"spacing":{"padding":{"right":"var:preset|spacing|40","left":"var:preset|spacing|40","top":"6.5rem","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|70"},"dimensions":{"minHeight":"0px"}},"layout":{"type":"constrained","justifyContent":"center"}} -->
@@ -209,7 +199,7 @@
 <div class="wp-block-cover" style="border-top-left-radius:8px;border-top-right-radius:8px;border-bottom-left-radius:8px;border-bottom-right-radius:8px;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--40)"><img class="wp-block-cover__image-background  size-large" alt="" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/background-cta-1024x297.png" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:group {"style":{"spacing":{"blockGap":"24px","padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}},"border":{"radius":{"topLeft":"16px","topRight":"16px","bottomLeft":"16px","bottomRight":"16px"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 <div class="wp-block-group" style="border-top-left-radius:16px;border-top-right-radius:16px;border-bottom-left-radius:16px;border-bottom-right-radius:16px;padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--40)"><!-- wp:group {"style":{"spacing":{"blockGap":"8px"},"layout":{"selfStretch":"fill","flexSize":null}},"layout":{"type":"constrained","contentSize":"","justifyContent":"left"}} -->
 <div class="wp-block-group"><!-- wp:heading {"textAlign":"center","style":{"elements":{"link":{"color":{"text":"var:preset|color|white"}}}},"textColor":"white"} -->
-<h2 class="wp-block-heading has-text-align-center has-white-color has-text-color has-link-color">Participate as an Student</h2>
+<h2 class="wp-block-heading has-text-align-center has-white-color has-text-color has-link-color">Participate as a Student</h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"style":{"elements":{"link":{"color":{"text":"var:preset|color|custom-blueberry-2"}}}},"textColor":"custom-blueberry-2","layout":{"type":"constrained","contentSize":"350px"}} -->
@@ -221,11 +211,9 @@
 
 <!-- wp:buttons {"style":{"border":{"width":"0px","style":"none"}}} -->
 <div class="wp-block-buttons" style="border-style:none;border-width:0px"><!-- wp:button {"backgroundColor":"custom-blueberry-4","textColor":"custom-blueberry-0","className":"is-style-fill","style":{"border":{"width":"0px","style":"none","radius":{"topLeft":"8px","topRight":"8px","bottomLeft":"8px","bottomRight":"8px"}},"elements":{"link":{"color":{"text":"var:preset|color|custom-blueberry-0"}}}}} -->
-<div class="wp-block-button is-style-fill"><a class="wp-block-button__link has-custom-blueberry-0-color has-custom-blueberry-4-background-color has-text-color has-background has-link-color wp-element-button" href="http://campus-connect-theme-v1.local/contact-us/" style="border-style:none;border-width:0px;border-top-left-radius:8px;border-top-right-radius:8px;border-bottom-left-radius:8px;border-bottom-right-radius:8px">Contact us</a></div>
+<div class="wp-block-button is-style-fill"><a class="wp-block-button__link has-custom-blueberry-0-color has-custom-blueberry-4-background-color has-text-color has-background has-link-color wp-element-button" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" style="border-style:none;border-width:0px;border-top-left-radius:8px;border-top-right-radius:8px;border-bottom-left-radius:8px;border-bottom-right-radius:8px">Contact us</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div></div>
 <!-- /wp:cover --></div>
 <!-- /wp:group -->
-
-<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
